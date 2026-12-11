@@ -65,7 +65,7 @@ for a in historical+current:
     assert size==a["size"]
     assert "sha256:"+h.hexdigest()==a["digest"]
     print("Anonymous download SHA-256 verified:",a["name"])
-allowed={"README.md","migration.py","releases.json",".github/workflows/migrate.yml",".github/workflows/verify.yml","verify_downloads.py"}
+allowed={"README.md","migration.py","releases.json",".github/workflows/migrate.yml",".github/workflows/verify.yml","verify_downloads.py","SECURITY.md",".github/dependabot.yml",".github/workflows/security-checks.yml","security/check_workflows.py","security/scan_secrets.py","security/requirements-verify.txt"}
 commits=subprocess.check_output(["git","rev-list","--all"],text=True).split()
 for c in commits:
     paths=set(subprocess.check_output(["git","ls-tree","-r","--name-only",c],text=True).splitlines())
